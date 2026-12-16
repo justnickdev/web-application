@@ -1,9 +1,10 @@
-import type { CSSProperties, FC, ReactNode } from "react";
+import type { CSSProperties, FC, MouseEventHandler, ReactNode } from "react";
 
 interface ButtonProps {
   children: ReactNode;
   color?: string;
   textColor?: string;
+  onClick?: MouseEventHandler;
 }
 
 const style = `
@@ -15,7 +16,7 @@ const style = `
   active:translate-y-[5px] active:shadow-[0_0_0_var(--button-color-dark)]
   transition duration-200 ease-out`;
 
-export const Button: FC<ButtonProps> = ({ children, color, textColor }) => {
+export const Button: FC<ButtonProps> = ({ children, color, textColor, onClick }) => {
   const styleVars = {
     "--button-color": color ?? "green",
     "--button-color-dark": "color-mix(in srgb, var(--button-color), black 20%)",
@@ -23,7 +24,7 @@ export const Button: FC<ButtonProps> = ({ children, color, textColor }) => {
   };
 
   return (
-    <button style={styleVars as CSSProperties} className={`${style}`}>
+    <button style={styleVars as CSSProperties} className={`${style}`} onClick={onClick}>
       {children}
     </button>
   );
