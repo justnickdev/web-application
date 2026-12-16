@@ -1,10 +1,13 @@
+import { DialogProvider } from "./components/DialogProvider";
 import { Header } from "./components/Header";
 
 function App() {
   return (
     <>
-      <Header />
-      <main></main>
+      <DialogProvider>
+        <Header />
+        <main></main>
+      </DialogProvider>
     </>
   );
 }
