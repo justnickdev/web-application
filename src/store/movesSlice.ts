@@ -23,8 +23,17 @@ const movesSlice = createSlice({
       const [moved] = state.splice(from, 1);
       state.splice(to, 0, moved);
     },
+    renameMove: (state, action: PayloadAction<{ index: number; newName: string }>) => {
+      const { index, newName } = action.payload;
+
+      if (index >= state.length || index < 0) {
+        return;
+      }
+
+      state[index].text = newName;
+    },
   },
 });
 
-export const { reorderMoves } = movesSlice.actions;
+export const { reorderMoves, renameMove } = movesSlice.actions;
 export default movesSlice.reducer;
