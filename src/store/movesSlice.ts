@@ -1,12 +1,21 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-const initialState: string[] = ["Rock", "Paper", "Scissors"];
+interface MoveObject {
+  id: number;
+  text: string;
+}
+
+const initialState: MoveObject[] = [
+  { id: 0, text: "Rock" },
+  { id: 1, text: "Paper" },
+  { id: 2, text: "Scissors" },
+];
 
 const movesSlice = createSlice({
   name: "moves",
   initialState,
   reducers: {
-    setMoves: (state, action: PayloadAction<string[]>) => (state = action.payload),
+    setMoves: (state, action: PayloadAction<MoveObject[]>) => (state = action.payload),
   },
 });
 
