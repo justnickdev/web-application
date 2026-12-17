@@ -15,9 +15,16 @@ const movesSlice = createSlice({
   name: "moves",
   initialState,
   reducers: {
-    setMoves: (state, action: PayloadAction<MoveObject[]>) => (state = action.payload),
+    reorderMoves: (state, action: PayloadAction<{ from: number; to: number }>) => {
+      const { from, to } = action.payload;
+
+      if (from === to) return;
+
+      const [moved] = state.splice(from, 1);
+      state.splice(to, 0, moved);
+    },
   },
 });
 
-export const { setMoves } = movesSlice.actions;
+export const { reorderMoves } = movesSlice.actions;
 export default movesSlice.reducer;
