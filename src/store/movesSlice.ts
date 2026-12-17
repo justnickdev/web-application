@@ -1,14 +1,21 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { generate as generateWord } from "random-words";
 
 interface MoveObject {
   id: number;
   text: string;
 }
 
+let id = 0;
+
+function getId() {
+  return id++;
+}
+
 const initialState: MoveObject[] = [
-  { id: 0, text: "Rock" },
-  { id: 1, text: "Paper" },
-  { id: 2, text: "Scissors" },
+  { id: getId(), text: "Rock" },
+  { id: getId(), text: "Paper" },
+  { id: getId(), text: "Scissors" },
 ];
 
 const movesSlice = createSlice({
@@ -32,8 +39,11 @@ const movesSlice = createSlice({
 
       state[index].text = newName;
     },
+    addMove: (state) => {
+      state.push({ id: getId(), text: generateWord() as string });
+    },
   },
 });
 
-export const { reorderMoves, renameMove } = movesSlice.actions;
+export const { reorderMoves, renameMove, addMove } = movesSlice.actions;
 export default movesSlice.reducer;
