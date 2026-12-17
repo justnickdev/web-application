@@ -30,7 +30,7 @@ export const DialogProvider: FC<DialogProps> = ({ children }) => {
   return (
     <DialogContext.Provider value={{ open, close }}>
       {children}
-      <dialog className="" ref={ref} open={value !== null}>
+      <dialog className="backdrop:bg-black/40" ref={ref} open={value !== null}>
         {value}
       </dialog>
     </DialogContext.Provider>
