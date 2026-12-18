@@ -1,17 +1,16 @@
 import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
-import { useAppSelector } from "../../hooks/useAppSelector";
 import { SortableItem } from "../SortableItem";
 import { type FC } from "react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { useAppDispatch } from "../../hooks/useAppDispatch";
-import { deleteMove, renameMove, reorderMoves } from "../../store/movesSlice";
+import { deleteMove, renameMove, reorderMoves, type MoveObject } from "../../store/movesSlice";
 
 interface SortableListProps {
   className?: string;
+  moves: MoveObject[];
 }
 
-export const SortableList: FC<SortableListProps> = ({ className }) => {
-  const moves = useAppSelector((state) => state.moves);
+export const SortableList: FC<SortableListProps> = ({ className, moves }) => {
   const dispatch = useAppDispatch();
 
   const handleDragEnd = (event: DragEndEvent) => {
