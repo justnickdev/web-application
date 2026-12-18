@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { generate as generateWord } from "random-words";
 
-interface MoveObject {
+export interface MoveObject {
   id: number;
   text: string;
 }
@@ -13,8 +13,8 @@ function getId() {
 }
 
 const initialState: MoveObject[] = [
-  { id: getId(), text: "Rock" },
   { id: getId(), text: "Paper" },
+  { id: getId(), text: "Rock" },
   { id: getId(), text: "Scissors" },
 ];
 

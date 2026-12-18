@@ -28,7 +28,7 @@ export const SortableList: FC<SortableListProps> = ({ className }) => {
 
   return (
     <DragDropProvider onDragEnd={handleDragEnd}>
-      <ul className={`flex flex-col gap-1${className ? ` ${className}` : ""}`}>
+      <ul className={`flex flex-col gap-1 ${className ? ` ${className}` : ""}`}>
         {moves.map((item, index) => (
           <SortableItem
             key={item.id}
