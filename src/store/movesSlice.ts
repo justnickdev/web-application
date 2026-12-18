@@ -42,8 +42,17 @@ const movesSlice = createSlice({
     addMove: (state) => {
       state.push({ id: getId(), text: generateWord() as string });
     },
+    deleteMove: (state, action: PayloadAction<{ index: number }>) => {
+      const { index } = action.payload;
+
+      if (index >= state.length || index < 0) {
+        return;
+      }
+
+      state.splice(index, 1);
+    },
   },
 });
 
-export const { reorderMoves, renameMove, addMove } = movesSlice.actions;
+export const { reorderMoves, renameMove, addMove, deleteMove } = movesSlice.actions;
 export default movesSlice.reducer;

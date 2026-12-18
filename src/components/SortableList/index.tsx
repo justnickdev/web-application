@@ -4,7 +4,7 @@ import { SortableItem } from "../SortableItem";
 import { type FC } from "react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { useAppDispatch } from "../../hooks/useAppDispatch";
-import { renameMove, reorderMoves } from "../../store/movesSlice";
+import { deleteMove, renameMove, reorderMoves } from "../../store/movesSlice";
 
 interface SortableListProps {
   className?: string;
@@ -36,6 +36,7 @@ export const SortableList: FC<SortableListProps> = ({ className }) => {
             index={index}
             text={item.text}
             onChange={(value) => dispatch(renameMove({ index, newName: value }))}
+            onDelete={() => dispatch(deleteMove({ index }))}
           />
         ))}
       </ul>
