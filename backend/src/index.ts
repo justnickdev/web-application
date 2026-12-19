@@ -1,5 +1,6 @@
 import express from "express";
 import { askAI } from "./ai/index.js";
+import { PORT } from "./env.js";
 
 const app = express();
 
@@ -25,6 +26,6 @@ app.post("/ask", async (req, res) => {
   res.json({ answer: response });
 });
 
-app.listen(3000, () => {
-  console.log("listening to port", 3000);
+app.listen(PORT, () => {
+  console.log("listening to port", PORT);
 });
