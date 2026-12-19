@@ -21,4 +21,5 @@ function optionalEnv(key: string, defaultValue: string): string {
 }
 
 export const GEMINI_API_KEY = requireEnv("GEMINI_API_KEY");
-export const PORT = optionalEnv("PORT", "3000");
+export const PORT = Number(optionalEnv("PORT", "3000"));
+export const FRONTEND_URL = requireEnv("FRONTEND_URL");

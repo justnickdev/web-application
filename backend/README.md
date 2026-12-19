@@ -8,10 +8,13 @@ There's the following environment variables that backend has:
 
 - GEMINI_API_KEY
 - PORT
+- FRONTEND_URL
 
 `GEMINI_API_KEY` is required to be used. You can get it in [Google AI Studio](https://aistudio.google.com/). The project uses Gemini 3.5 flash lite model.
 
 `PORT` is optional. If it's ommited, backend will use `3000`.
+
+`FRONTEND_URL` is used for CORS.
 
 ## Requests
 

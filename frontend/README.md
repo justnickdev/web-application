@@ -15,4 +15,4 @@ This project is written in TypeScript and uses Vite bundler and React.
 
 ## Docker
 
-If you want to deploy this Web application, you can use [Docker](https://www.docker.com/products/docker-desktop/) to run this application on your server.
+If you want to deploy this Web application, you can use [Docker](https://www.docker.com/products/docker-desktop/) to run this application on your server. Type the backend url in `VITE_API_URL` if your frontend is a separate server from backend.

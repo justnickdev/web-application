@@ -1,8 +1,15 @@
 import express from "express";
 import { askAI } from "./ai/index.js";
-import { PORT } from "./env.js";
+import { FRONTEND_URL, PORT } from "./env.js";
+import cors from "cors";
 
 const app = express();
+
+app.use(
+  cors({
+    origin: FRONTEND_URL,
+  }),
+);
 
 app.use(express.json());
 
@@ -26,6 +33,6 @@ app.post("/ask", async (req, res) => {
   res.json({ answer: response });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log("listening to port", PORT);
 });
