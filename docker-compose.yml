@@ -19,6 +19,7 @@ services:
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in .env}
       PORT: "3000"
+      FRONTEND_URL: "http://localhost"
     networks:
       - dev
   frontend:
