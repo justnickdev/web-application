@@ -5,6 +5,8 @@ interface ButtonProps {
   color?: string;
   textColor?: string;
   onClick?: MouseEventHandler;
+  type?: "submit" | "reset" | "button";
+  disabled?: boolean;
 }
 
 const style = `
@@ -16,7 +18,7 @@ const style = `
   active:translate-y-[5px] active:shadow-[0_0_0_var(--button-color-dark)]
   transition duration-200 ease-out`;
 
-export const Button: FC<ButtonProps> = ({ children, color, textColor, onClick }) => {
+export const Button: FC<ButtonProps> = ({ children, color, textColor, onClick, type, disabled }) => {
   const styleVars = {
     "--button-color": color ?? "green",
     "--button-color-dark": "color-mix(in srgb, var(--button-color), black 20%)",
@@ -24,7 +26,7 @@ export const Button: FC<ButtonProps> = ({ children, color, textColor, onClick })
   };
 
   return (
-    <button style={styleVars as CSSProperties} className={`${style}`} onClick={onClick}>
+    <button disabled={disabled} type={type} style={styleVars as CSSProperties} className={`${style}`} onClick={onClick}>
       {children}
     </button>
   );
