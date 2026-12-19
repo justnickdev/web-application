@@ -1,0 +1,28 @@
+networks:
+  dev:
+
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - "./nginx.conf:/etc/nginx/nginx.conf"
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - dev
+  backend:
+    build:
+      context: ./backend
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in .env}
+      PORT: "3000"
+    networks:
+      - dev
+  frontend:
+    build:
+      context: ./frontend
+    networks:
+      - dev
