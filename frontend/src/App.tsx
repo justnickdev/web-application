@@ -3,6 +3,7 @@ import { Header } from "./components/Header";
 import { Provider } from "react-redux";
 import { store } from "./store";
 import { Game } from "./components/Game";
+import { MessageBox } from "./components/MessageBox";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Header />
         <main>
           <Game />
+          <MessageBox />
         </main>
       </DialogProvider>
     </Provider>
